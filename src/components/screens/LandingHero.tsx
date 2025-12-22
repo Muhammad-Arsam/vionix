@@ -95,7 +95,7 @@ export function LandingHero() {
         </div>
 
         {/* Pricing Teaser */}
-        <div className="bg-gradient-to-br from-[#0057FF]/5 to-[#00D1B2]/5 rounded-2xl border border-[#00D1B2]/20 p-12 text-center">
+        {/* <div className="bg-gradient-to-br from-[#0057FF]/5 to-[#00D1B2]/5 rounded-2xl border border-[#00D1B2]/20 p-12 text-center">
           <h2 className="text-3xl mb-4">Start Creating Today</h2>
           <p className="text-muted-foreground mb-6">
             No credit card required • 50 free credits • Cancel anytime
@@ -108,7 +108,7 @@ export function LandingHero() {
             View Pricing
             <ArrowRight className="h-4 w-4 ml-2" />
           </Button>
-        </div>
+        </div> */}
       </section>
     </div>
   );

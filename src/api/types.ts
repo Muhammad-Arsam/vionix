@@ -9,14 +9,23 @@ export interface LoginRequest {
   password: string;
 }
 
-// Example response types — adapt to your backend response shape
 export interface AuthResponse {
   success?: boolean;
   message?: string;
-  token?: string; // if backend returns JWT
+  token?: string;
   user?: {
     id?: string;
     name?: string;
     email?: string;
+  };
+}
+
+export interface ProfileResponse {
+  user: {
+    id: string;
+    name: string;
+    email: string;
+    credits: number;
+    createdAt: string;
   };
 }

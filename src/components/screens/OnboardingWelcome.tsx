@@ -35,11 +35,11 @@ export function OnboardingWelcome() {
     <div className="min-h-screen bg-gradient-to-br from-[#F5F7FA] via-white to-[#F5F7FA] flex items-center justify-center p-6">
       <div className="w-full max-w-3xl">
         {/* Progress Indicator */}
-        <div className="flex items-center justify-center gap-2 mb-8">
+        {/* <div className="flex items-center justify-center gap-2 mb-8">
           <div className="w-8 h-1 bg-gradient-to-r from-[#0057FF] to-[#00D1B2] rounded-full" />
           <div className="w-8 h-1 bg-muted rounded-full" />
           <div className="w-8 h-1 bg-muted rounded-full" />
-        </div>
+        </div> */}
 
         {/* Header */}
         <div className="text-center mb-12">

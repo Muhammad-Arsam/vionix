@@ -7,4 +7,7 @@ export const authApi = {
 
   login: (payload: LoginRequest) =>
     apiClient.post<AuthResponse>("/auth/login", payload),
+
+  logout: () =>
+    apiClient.post<AuthResponse>("/auth/logout"),
 };

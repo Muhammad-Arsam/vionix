@@ -4,7 +4,7 @@ import { cn } from "./ui/utils";
 
 const navItems = [
   { id: "dashboard", label: "Dashboard", icon: LayoutDashboard, path: "/app/dashboard" },
-  { id: "projects", label: "Projects", icon: FolderOpen, path: "/app/projects" },
+  // { id: "projects", label: "Projects", icon: FolderOpen, path: "/app/projects" },
   { id: "create", label: "Create Ad", icon: Upload, path: "/app/create" },
   { id: "billing", label: "Billing", icon: CreditCard, path: "/app/billing" },
   // { id: "analytics", label: "Analytics", icon: BarChart3, path: "/app/analytics" },
@@ -42,7 +42,7 @@ export function Sidebar() {
         })}
       </nav>
 
-      <div className="p-4 border-t border-border">
+      {/* <div className="p-4 border-t border-border">
         <div className="bg-gradient-to-br from-[#0057FF]/10 to-[#00D1B2]/10 rounded-lg p-4 space-y-2">
           <h4 className="text-sm">Upgrade to Pro</h4>
           <p className="text-xs text-muted-foreground">Unlock unlimited credits and advanced features</p>
@@ -50,7 +50,7 @@ export function Sidebar() {
             Upgrade Now
           </button>
         </div>
-      </div>
+      </div> */}
     </aside>
   );
 }
