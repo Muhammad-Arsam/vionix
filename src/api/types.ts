@@ -29,3 +29,7 @@ export interface ProfileResponse {
     createdAt: string;
   };
 }
+
+export interface AddCreditsResponse {
+  credits: number;
+}
