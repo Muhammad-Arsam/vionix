@@ -17,6 +17,8 @@ import { SettingsProfile } from "./components/screens/SettingsProfile";
 import { AdminRequests } from "./components/screens/AdminRequests";
 import { MobileAdaptive } from "./components/screens/MobileAdaptive";
 import { ComponentLibrary } from "./components/screens/ComponentLibrary";
+import { AboutUs } from "./components/screens/AboutUs";
+import { ContactUs } from "./components/screens/ContactUs";
 
 export default function App() {
   return (
@@ -25,6 +27,8 @@ export default function App() {
 
         {/* Public Routes */}
         <Route path="/" element={<LandingHero />} />
+        <Route path="/about" element={<AboutUs />} />
+        <Route path="/contact" element={<ContactUs />} />
         <Route path="/signup" element={<Signup />} />
         <Route path="/login" element={<Login />} />
         <Route path="/onboarding" element={<OnboardingWelcome />} />
