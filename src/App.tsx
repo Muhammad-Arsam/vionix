@@ -1,8 +1,11 @@
-import { BrowserRouter as Router, Routes, Route, Navigate } from "react-router-dom";
-
+import {
+  BrowserRouter as Router,
+  Routes,
+  Route,
+  Navigate,
+} from "react-router-dom";
 import { Navbar } from "./components/Navbar";
 import { Sidebar } from "./components/Sidebar";
-
 import { LandingHero } from "./components/screens/LandingHero";
 import { Signup } from "./components/screens/Signup";
 import { Login } from "./components/screens/Login";
@@ -24,7 +27,6 @@ export default function App() {
   return (
     <Router>
       <Routes>
-
         {/* Public Routes */}
         <Route path="/" element={<LandingHero />} />
         <Route path="/about" element={<AboutUs />} />
@@ -55,7 +57,10 @@ export default function App() {
                     <Route path="components" element={<ComponentLibrary />} />
 
                     {/* Default redirect */}
-                    <Route path="*" element={<Navigate to="dashboard" replace />} />
+                    <Route
+                      path="*"
+                      element={<Navigate to="dashboard" replace />}
+                    />
                   </Routes>
                 </main>
               </div>

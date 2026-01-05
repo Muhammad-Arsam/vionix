@@ -2,7 +2,7 @@ import { Upload, Image as ImageIcon } from "lucide-react";
 import { useState } from "react";
 
 interface UploadZoneProps {
-  onFileSelect?: (file: File) => void;
+  onFileSelect?: (file: File | null) => void;
 }
 
 export function UploadZone({ onFileSelect }: UploadZoneProps) {
@@ -12,14 +12,19 @@ export function UploadZone({ onFileSelect }: UploadZoneProps) {
   const handleDrop = (e: React.DragEvent) => {
     e.preventDefault();
     setIsDragging(false);
-    
+
     const file = e.dataTransfer.files[0];
-    if (file && file.type.startsWith('image/')) {
+    if (file && file.type.startsWith("image/")) {
       handleFile(file);
     }
   };
 
   const handleFile = (file: File) => {
+    if (file.size > 10 * 1024 * 1024) {
+      alert("File size must be under 10MB");
+      return;
+    }
+
     const reader = new FileReader();
     reader.onloadend = () => {
       setPreview(reader.result as string);
@@ -31,8 +36,8 @@ export function UploadZone({ onFileSelect }: UploadZoneProps) {
   return (
     <div
       className={`relative border-2 border-dashed rounded-xl p-8 transition-all ${
-        isDragging 
-          ? "border-[#0057FF] bg-[#0057FF]/5" 
+        isDragging
+          ? "border-[#0057FF] bg-[#0057FF]/5"
           : "border-border hover:border-[#0057FF]/50"
       }`}
       onDragOver={(e) => {
@@ -44,9 +49,16 @@ export function UploadZone({ onFileSelect }: UploadZoneProps) {
     >
       {preview ? (
         <div className="relative">
-          <img src={preview} alt="Preview" className="w-full h-64 object-contain rounded-lg" />
+          <img
+            src={preview}
+            alt="Preview"
+            className="w-full h-64 object-contain rounded-lg"
+          />
           <button
-            onClick={() => setPreview(null)}
+            onClick={() => {
+              setPreview(null);
+              onFileSelect?.(null);
+            }}
             className="absolute top-2 right-2 bg-red-500 text-white rounded-full p-2 hover:bg-red-600 transition-colors"
           >
             ×

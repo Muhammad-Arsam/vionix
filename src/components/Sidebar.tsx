@@ -9,8 +9,8 @@ const navItems = [
   { id: "billing", label: "Billing", icon: CreditCard, path: "/app/billing" },
   // { id: "analytics", label: "Analytics", icon: BarChart3, path: "/app/analytics" },
   { id: "settings", label: "Settings", icon: Settings, path: "/app/settings" },
-  { id: "admin", label: "Admin", icon: Users, path: "/app/admin" },
-  { id: "components", label: "UI Library", icon: Palette, path: "/app/components" },
+  // { id: "admin", label: "Admin", icon: Users, path: "/app/admin" },
+  // { id: "components", label: "UI Library", icon: Palette, path: "/app/components" },
 ];
 
 export function Sidebar() {

@@ -33,3 +33,20 @@ export interface ProfileResponse {
 export interface AddCreditsResponse {
   credits: number;
 }
+
+// Ads
+export interface CreateAdResponse {
+  jobId: string;
+  status: "queued" | "processing" | "completed" | "failed";
+  creditsRemaining: number;
+}
+
+export interface AdStatusResponse {
+  jobId: string;
+  prompt: string;
+  status: "queued" | "processing" | "completed" | "failed";
+  videoUrl: string | null;
+  error: string | null;
+  createdAt: string;
+  updatedAt: string;
+}

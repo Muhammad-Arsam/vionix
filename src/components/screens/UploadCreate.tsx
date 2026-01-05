@@ -8,28 +8,64 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "../ui/tabs";
 import { Slider } from "../ui/slider";
 import { Badge } from "../ui/badge";
 import { useNavigate } from "react-router-dom";
+import { useState, useEffect } from "react";
+import { useAdGeneration } from "../../api/useAdGeneration";
 
 export function UploadCreate() {
   const navigate = useNavigate();
 
+  const { createAd, loading } = useAdGeneration();
+
+  const [prompt, setPrompt] = useState("");
+  const [image, setImage] = useState<File | null>(null);
+
+  const handleGenerate = async () => {
+    if (!image) {
+      alert("Please upload a product image.");
+      return;
+    }
+
+    if (!prompt.trim()) {
+      alert("Please enter a prompt for your ad.");
+      return;
+    }
+
+    try {
+      const jobId = await createAd(prompt, image); // 🔑 returns jobId now
+      if (jobId) {
+        navigate("/progress", { state: { jobId } });
+      }
+    } catch (err) {
+      console.error(err);
+      alert("Failed to create ad. Please try again.");
+    }
+  };
+
   const templates = [
-    { id: 'unboxing', name: 'Unboxing', emoji: '📦', popular: true },
-    { id: 'lifestyle', name: 'Lifestyle', emoji: '✨', popular: true },
-    { id: 'demo', name: 'Product Demo', emoji: '🎯', popular: false },
-    { id: 'before-after', name: 'Before/After', emoji: '⚡', popular: true },
+    { id: "unboxing", name: "Unboxing", emoji: "📦", popular: true },
+    { id: "lifestyle", name: "Lifestyle", emoji: "✨", popular: true },
+    { id: "demo", name: "Product Demo", emoji: "🎯", popular: false },
+    { id: "before-after", name: "Before/After", emoji: "⚡", popular: true },
   ];
 
   const aspectRatios = [
-    { id: '9:16', name: 'Stories/Reels', width: '9:16', platform: 'TikTok, IG' },
-    { id: '1:1', name: 'Square', width: '1:1', platform: 'Feed' },
-    { id: '16:9', name: 'Landscape', width: '16:9', platform: 'YouTube' },
+    {
+      id: "9:16",
+      name: "Stories/Reels",
+      width: "9:16",
+      platform: "TikTok, IG",
+    },
+    { id: "1:1", name: "Square", width: "1:1", platform: "Feed" },
+    { id: "16:9", name: "Landscape", width: "16:9", platform: "YouTube" },
   ];
 
   return (
     <div className="p-6 max-w-6xl mx-auto">
       <div className="mb-6">
         <h1 className="text-3xl mb-2">Create New Ad</h1>
-        <p className="text-muted-foreground">Upload your product and let AI create engaging UGC content</p>
+        <p className="text-muted-foreground">
+          Upload your product and let AI create engaging UGC content
+        </p>
       </div>
 
       <div className="grid lg:grid-cols-3 gap-6">
@@ -38,7 +74,7 @@ export function UploadCreate() {
           {/* Upload Section */}
           <div className="bg-white rounded-xl border border-border p-6">
             <Label className="mb-3 block">Product Image</Label>
-            <UploadZone />
+            <UploadZone onFileSelect={setImage} />
           </div>
 
           {/* Prompt Section */}
@@ -50,21 +86,36 @@ export function UploadCreate() {
                 AI Enhance
               </Button>
             </div>
-            <Textarea 
+            <Textarea
+              value={prompt}
+              onChange={(e) => setPrompt(e.target.value)}
               placeholder="Example: Energetic 8s ad — close-up product, smiling user, upbeat music, CTA to buy"
               className="min-h-[120px] resize-none"
             />
+
             <div className="flex flex-wrap gap-2 mt-3">
-              <Badge variant="outline" className="cursor-pointer hover:bg-muted">
+              <Badge
+                variant="outline"
+                className="cursor-pointer hover:bg-muted"
+              >
                 + Energetic vibe
               </Badge>
-              <Badge variant="outline" className="cursor-pointer hover:bg-muted">
+              <Badge
+                variant="outline"
+                className="cursor-pointer hover:bg-muted"
+              >
                 + Close-up shots
               </Badge>
-              <Badge variant="outline" className="cursor-pointer hover:bg-muted">
+              <Badge
+                variant="outline"
+                className="cursor-pointer hover:bg-muted"
+              >
                 + Upbeat music
               </Badge>
-              <Badge variant="outline" className="cursor-pointer hover:bg-muted">
+              <Badge
+                variant="outline"
+                className="cursor-pointer hover:bg-muted"
+              >
                 + CTA overlay
               </Badge>
             </div>
@@ -94,7 +145,7 @@ export function UploadCreate() {
           {/* Advanced Options */}
           <div className="bg-white rounded-xl border border-border p-6">
             <Label className="mb-4 block">Advanced Options</Label>
-            
+
             <div className="space-y-6">
               {/* Aspect Ratio */}
               <div>
@@ -106,7 +157,9 @@ export function UploadCreate() {
                       className="p-3 rounded-lg border-2 border-[#0057FF] bg-[#0057FF]/5 text-left hover:bg-[#0057FF]/10 transition-all"
                     >
                       <div className="text-sm mb-1">{ratio.width}</div>
-                      <div className="text-xs text-muted-foreground">{ratio.platform}</div>
+                      <div className="text-xs text-muted-foreground">
+                        {ratio.platform}
+                      </div>
                     </button>
                   ))}
                 </div>
@@ -116,23 +169,31 @@ export function UploadCreate() {
               <div>
                 <div className="flex items-center justify-between mb-2">
                   <Label className="text-sm">Duration</Label>
-                  <span className="text-sm text-muted-foreground">8 seconds</span>
+                  <span className="text-sm text-muted-foreground">
+                    8 seconds
+                  </span>
                 </div>
                 <Slider defaultValue={[8]} max={15} min={5} step={1} />
               </div>
 
               {/* Brand Logo */}
               <div>
-                <Label className="text-sm mb-2 block">Brand Logo (Optional)</Label>
+                <Label className="text-sm mb-2 block">
+                  Brand Logo (Optional)
+                </Label>
                 <div className="border-2 border-dashed border-border rounded-lg p-4 text-center hover:border-[#0057FF]/50 cursor-pointer transition-colors">
                   <ImageIcon className="h-6 w-6 mx-auto mb-2 text-muted-foreground" />
-                  <p className="text-xs text-muted-foreground">Upload logo overlay</p>
+                  <p className="text-xs text-muted-foreground">
+                    Upload logo overlay
+                  </p>
                 </div>
               </div>
 
               {/* CTA Text */}
               <div>
-                <Label className="text-sm mb-2 block">Call-to-Action Text</Label>
+                <Label className="text-sm mb-2 block">
+                  Call-to-Action Text
+                </Label>
                 <Input placeholder="Shop Now, Learn More, etc." />
               </div>
             </div>
@@ -148,9 +209,14 @@ export function UploadCreate() {
               <Sparkles className="h-4 w-4 text-[#0057FF]" />
             </div>
             <div className="text-3xl mb-1">15</div>
-            <p className="text-xs text-muted-foreground mb-4">250 credits remaining</p>
+            <p className="text-xs text-muted-foreground mb-4">
+              250 credits remaining
+            </p>
             <div className="w-full h-2 bg-muted rounded-full overflow-hidden">
-              <div className="h-full bg-gradient-to-r from-[#0057FF] to-[#00D1B2]" style={{ width: '62%' }} />
+              <div
+                className="h-full bg-gradient-to-r from-[#0057FF] to-[#00D1B2]"
+                style={{ width: "62%" }}
+              />
             </div>
           </div>
 
@@ -159,10 +225,10 @@ export function UploadCreate() {
             <h3 className="mb-3">Preset Prompts</h3>
             <div className="space-y-2">
               {[
-                'Unboxing excitement reveal',
-                'Lifestyle product in use',
-                'Before & after transformation',
-                'Product demo close-up',
+                "Unboxing excitement reveal",
+                "Lifestyle product in use",
+                "Before & after transformation",
+                "Product demo close-up",
               ].map((preset, idx) => (
                 <button
                   key={idx}
@@ -175,18 +241,23 @@ export function UploadCreate() {
           </div>
 
           {/* Generate Button */}
-          <Button 
+          <Button
+            disabled={loading || !image || !prompt.trim()}
+            aria-disabled={loading || !image || !prompt.trim()}
             className="w-full bg-gradient-to-r from-[#0057FF] to-[#00D1B2] text-white py-6"
-            onClick={() => navigate('/progress')}
+            onClick={handleGenerate}
           >
             <Wand2 className="h-5 w-5 mr-2" />
-            Generate Ad
+            {loading ? "Generating..." : "Generate Ad"}
           </Button>
 
           {/* Info */}
           <div className="bg-muted/30 rounded-lg p-4 text-xs text-muted-foreground">
             <p className="mb-2">💡 Pro Tip:</p>
-            <p>Be specific with emotions, angles, and music style for best results. Average generation time: 25-30 seconds.</p>
+            <p>
+              Be specific with emotions, angles, and music style for best
+              results. Average generation time: 25-30 seconds.
+            </p>
           </div>
         </div>
       </div>
