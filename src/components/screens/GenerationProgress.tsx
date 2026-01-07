@@ -14,15 +14,15 @@ export function GenerationProgress() {
   const { ad, fetchStatus } = useAdGeneration(jobId);
 
   const steps = [
-    { id: 1, label: "Enhancing Prompt", duration: 3000 },
-    { id: 2, label: "Generating Scenes", duration: 4000 },
-    { id: 3, label: "Rendering Video", duration: 5000 },
-    { id: 4, label: "Finalizing", duration: 2000 },
+    { id: 1, label: "Generating Scenes", duration: 3000 },
+    { id: 2, label: "Rendering Video", duration: 4000 },
+    { id: 3, label: "Finalizing", duration: 5000 },
+    { id: 4, label: "Generated Successfully", duration: 2000 },
   ];
 
   useEffect(() => {
     if (!jobId) {
-      navigate("/create");
+      navigate("/app/create");
     }
   }, [jobId, navigate]);
 
@@ -88,14 +88,14 @@ export function GenerationProgress() {
           </div>
 
           {/* Time Estimate */}
-          <div className="text-center mb-6 p-4 bg-muted/30 rounded-lg">
+          {/* <div className="text-center mb-6 p-4 bg-muted/30 rounded-lg">
             <p className="text-sm text-muted-foreground">
               Estimated time remaining:{" "}
               <span className="text-foreground">
                 {Math.max(0, Math.ceil((100 - progress) * 0.14))}s
               </span>
             </p>
-          </div>
+          </div> */}
 
           {/* Steps */}
           <div className="space-y-4">

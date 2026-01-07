@@ -96,7 +96,7 @@ export function BillingPricing() {
       </div>
 
       {/* Current Usage */}
-      <div className="bg-white rounded-xl border border-border p-6 mb-8">
+      {/* <div className="bg-white rounded-xl border border-border p-6 mb-8">
         <div className="flex items-center justify-between mb-4">
           <div>
             <h3 className="mb-1">Current Usage</h3>
@@ -139,7 +139,7 @@ export function BillingPricing() {
             <Progress value={42} />
           </div>
         </div>
-      </div>
+      </div> */}
 
       {/* Pricing Cards */}
       <div className="grid md:grid-cols-3 gap-6 mb-12">
@@ -195,7 +195,7 @@ export function BillingPricing() {
                 }`}
                 variant={plan.popular ? "default" : "outline"}
                 disabled={plan.disabled}
-                onClick={() => (plan.disabled ? null : navigate("/billing"))}
+                onClick={() => (plan.disabled ? null : navigate("/app/billing"))}
               >
                 {plan.cta}
               </Button>
@@ -255,7 +255,7 @@ export function BillingPricing() {
       </div>
 
       {/* FAQ */}
-      <div className="mt-12 text-center">
+      {/* <div className="mt-12 text-center">
         <p className="text-muted-foreground mb-2">Questions about pricing?</p>
         <Button
           variant="link"
@@ -264,7 +264,7 @@ export function BillingPricing() {
         >
           View FAQ & Compare Plans
         </Button>
-      </div>
+      </div> */}
     </div>
   );
 }

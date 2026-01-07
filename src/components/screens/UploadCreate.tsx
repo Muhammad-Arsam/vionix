@@ -8,7 +8,7 @@ import { Tabs, TabsContent, TabsList, TabsTrigger } from "../ui/tabs";
 import { Slider } from "../ui/slider";
 import { Badge } from "../ui/badge";
 import { useNavigate } from "react-router-dom";
-import { useState, useEffect } from "react";
+import { useState } from "react";
 import { useAdGeneration } from "../../api/useAdGeneration";
 
 export function UploadCreate() {
@@ -18,6 +18,8 @@ export function UploadCreate() {
 
   const [prompt, setPrompt] = useState("");
   const [image, setImage] = useState<File | null>(null);
+  const [creditsRemaining, setCreditsRemaining] = useState<number | null>(null);
+  const CREDIT_COST = 15;
 
   const handleGenerate = async () => {
     if (!image) {
@@ -31,9 +33,11 @@ export function UploadCreate() {
     }
 
     try {
-      const jobId = await createAd(prompt, image); // 🔑 returns jobId now
-      if (jobId) {
-        navigate("/progress", { state: { jobId } });
+      const result = await createAd(prompt, image);
+
+      if (result?.jobId) {
+        setCreditsRemaining(result.creditsRemaining);
+        navigate("/progress", { state: { jobId: result.jobId } });
       }
     } catch (err) {
       console.error(err);
@@ -81,10 +85,10 @@ export function UploadCreate() {
           <div className="bg-white rounded-xl border border-border p-6">
             <div className="flex items-center justify-between mb-3">
               <Label>Describe Your Ad</Label>
-              <Button variant="ghost" size="sm" className="gap-2">
+              {/* <Button variant="ghost" size="sm" className="gap-2">
                 <Wand2 className="h-4 w-4" />
                 AI Enhance
-              </Button>
+              </Button> */}
             </div>
             <Textarea
               value={prompt}
@@ -93,7 +97,7 @@ export function UploadCreate() {
               className="min-h-[120px] resize-none"
             />
 
-            <div className="flex flex-wrap gap-2 mt-3">
+            {/* <div className="flex flex-wrap gap-2 mt-3">
               <Badge
                 variant="outline"
                 className="cursor-pointer hover:bg-muted"
@@ -118,11 +122,11 @@ export function UploadCreate() {
               >
                 + CTA overlay
               </Badge>
-            </div>
+            </div> */}
           </div>
 
           {/* Template Picker */}
-          <div className="bg-white rounded-xl border border-border p-6">
+          {/* <div className="bg-white rounded-xl border border-border p-6">
             <Label className="mb-3 block">Choose Template</Label>
             <div className="grid grid-cols-4 gap-3">
               {templates.map((template) => (
@@ -140,15 +144,15 @@ export function UploadCreate() {
                 </button>
               ))}
             </div>
-          </div>
+          </div> */}
 
           {/* Advanced Options */}
-          <div className="bg-white rounded-xl border border-border p-6">
-            <Label className="mb-4 block">Advanced Options</Label>
+          {/* <div className="bg-white rounded-xl border border-border p-6"> */}
+          {/* <Label className="mb-4 block">Advanced Options</Label> */}
 
-            <div className="space-y-6">
-              {/* Aspect Ratio */}
-              <div>
+          {/* <div className="space-y-6"> */}
+          {/* Aspect Ratio */}
+          {/* <div>
                 <Label className="text-sm mb-2 block">Aspect Ratio</Label>
                 <div className="grid grid-cols-3 gap-3">
                   {aspectRatios.map((ratio) => (
@@ -163,10 +167,10 @@ export function UploadCreate() {
                     </button>
                   ))}
                 </div>
-              </div>
+              </div> */}
 
-              {/* Duration */}
-              <div>
+          {/* Duration */}
+          {/* <div>
                 <div className="flex items-center justify-between mb-2">
                   <Label className="text-sm">Duration</Label>
                   <span className="text-sm text-muted-foreground">
@@ -174,10 +178,10 @@ export function UploadCreate() {
                   </span>
                 </div>
                 <Slider defaultValue={[8]} max={15} min={5} step={1} />
-              </div>
+              </div> */}
 
-              {/* Brand Logo */}
-              <div>
+          {/* Brand Logo */}
+          {/* <div>
                 <Label className="text-sm mb-2 block">
                   Brand Logo (Optional)
                 </Label>
@@ -187,17 +191,17 @@ export function UploadCreate() {
                     Upload logo overlay
                   </p>
                 </div>
-              </div>
+              </div> */}
 
-              {/* CTA Text */}
-              <div>
+          {/* CTA Text */}
+          {/* <div>
                 <Label className="text-sm mb-2 block">
                   Call-to-Action Text
                 </Label>
                 <Input placeholder="Shop Now, Learn More, etc." />
-              </div>
-            </div>
-          </div>
+              </div> */}
+          {/* </div>
+          </div> */}
         </div>
 
         {/* Sidebar */}
@@ -208,20 +212,35 @@ export function UploadCreate() {
               <span className="text-sm text-muted-foreground">Credit Cost</span>
               <Sparkles className="h-4 w-4 text-[#0057FF]" />
             </div>
-            <div className="text-3xl mb-1">15</div>
+
+            <div className="text-3xl mb-1">{CREDIT_COST}</div>
+
             <p className="text-xs text-muted-foreground mb-4">
-              250 credits remaining
+              {creditsRemaining !== null
+                ? `${creditsRemaining} credits remaining`
+                : "Credits will be deducted after generation"}
             </p>
+
             <div className="w-full h-2 bg-muted rounded-full overflow-hidden">
               <div
                 className="h-full bg-gradient-to-r from-[#0057FF] to-[#00D1B2]"
-                style={{ width: "62%" }}
+                style={{
+                  width:
+                    creditsRemaining !== null
+                      ? `${Math.min(
+                          100,
+                          (creditsRemaining /
+                            (creditsRemaining + CREDIT_COST)) *
+                            100
+                        )}%`
+                      : "100%",
+                }}
               />
             </div>
           </div>
 
           {/* Preset Prompts */}
-          <div className="bg-white rounded-xl border border-border p-6">
+          {/* <div className="bg-white rounded-xl border border-border p-6">
             <h3 className="mb-3">Preset Prompts</h3>
             <div className="space-y-2">
               {[
@@ -238,7 +257,7 @@ export function UploadCreate() {
                 </button>
               ))}
             </div>
-          </div>
+          </div> */}
 
           {/* Generate Button */}
           <Button
@@ -256,7 +275,7 @@ export function UploadCreate() {
             <p className="mb-2">💡 Pro Tip:</p>
             <p>
               Be specific with emotions, angles, and music style for best
-              results. Average generation time: 25-30 seconds.
+              results. Average generation time: 2-5 minutes.
             </p>
           </div>
         </div>

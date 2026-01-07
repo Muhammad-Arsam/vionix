@@ -13,7 +13,10 @@ export const useAdGeneration = (jobId?: string) => {
       setError(null);
 
       const res = await adsApi.createAd(prompt, image);
-      return res.data.jobId; // 👈 IMPORTANT
+      return {
+        jobId: res.data.jobId,
+        creditsRemaining: res.data.creditsRemaining,
+      };
     } catch {
       setError("Failed to create ad");
       throw new Error("Create ad failed");
