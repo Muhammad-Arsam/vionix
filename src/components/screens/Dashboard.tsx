@@ -5,9 +5,12 @@ import { Input } from "../ui/input";
 import { ProjectCard } from "../ProjectCard";
 import { useNavigate } from "react-router-dom";
 import { profileApi } from "../../api/profileApi";
+import { adsApi } from "../../api/adsApi";
+import type { AdItem } from "../../api/types";
 
 export function Dashboard() {
   const navigate = useNavigate();
+
   const [profile, setProfile] = useState<{
     id: string;
     name: string;
@@ -15,83 +18,52 @@ export function Dashboard() {
     credits: number;
     createdAt: string;
   } | null>(null);
+
+  const [ads, setAds] = useState<AdItem[]>([]);
   const [loading, setLoading] = useState(true);
 
-  const projects = [
-    {
-      id: 1,
-      title: "Skincare Unboxing Ad",
-      thumbnail:
-        "https://images.unsplash.com/photo-1631687758719-a9e02648e009?w=800",
-      status: "completed" as const,
-      date: "2 hours ago",
-    },
-    {
-      id: 2,
-      title: "Fitness Product Demo",
-      thumbnail:
-        "https://images.unsplash.com/photo-1758526213756-9aecbea6bcfc?w=800",
-      status: "generating" as const,
-      date: "Just now",
-    },
-    {
-      id: 3,
-      title: "Coffee Lifestyle Ad",
-      thumbnail:
-        "https://images.unsplash.com/photo-1689443111070-2c1a1110fe82?w=800",
-      status: "completed" as const,
-      date: "Yesterday",
-    },
-    {
-      id: 4,
-      title: "Tech Gadget Review",
-      thumbnail:
-        "https://images.unsplash.com/photo-1631687758719-a9e02648e009?w=800",
-      status: "completed" as const,
-      date: "3 days ago",
-    },
-    {
-      id: 5,
-      title: "Fashion Haul Video",
-      thumbnail:
-        "https://images.unsplash.com/photo-1758526213756-9aecbea6bcfc?w=800",
-      status: "completed" as const,
-      date: "1 week ago",
-    },
-    {
-      id: 6,
-      title: "Food Product Showcase",
-      thumbnail:
-        "https://images.unsplash.com/photo-1689443111070-2c1a1110fe82?w=800",
-      status: "completed" as const,
-      date: "1 week ago",
-    },
-  ];
+  const mapAdStatusToUI = (
+    status: "queued" | "processing" | "completed" | "failed"
+  ): "completed" | "failed" | "generating" => {
+    if (status === "completed") return "completed";
+    if (status === "failed") return "failed";
+    return "generating"; // queued & processing
+  };
 
   useEffect(() => {
-    const fetchProfile = async () => {
+    const fetchDashboardData = async () => {
       try {
         setLoading(true);
-        const res = await profileApi.getProfile();
-        setProfile(res.data.user);
+
+        const [profileRes, adsRes] = await Promise.all([
+          profileApi.getProfile(),
+          adsApi.getAds(),
+        ]);
+
+        setProfile(profileRes.data.user);
+        setAds(adsRes.data.ads);
       } catch (err) {
-        console.error("Failed to fetch profile:", err);
+        console.error("Dashboard fetch failed:", err);
       } finally {
         setLoading(false);
       }
     };
-    fetchProfile();
+
+    fetchDashboardData();
   }, []);
+
+  if (loading) {
+    return <div className="p-6">Loading dashboard...</div>;
+  }
 
   return (
     <div className="p-6 space-y-6">
       {/* Header */}
       <div className="flex items-center justify-between">
-        <div>
-          <p className="text-muted-foreground">
-            Manage and create your UGC ad campaigns
-          </p>
-        </div>
+        <p className="text-muted-foreground">
+          Manage and create your UGC ad campaigns
+        </p>
+
         <Button
           className="bg-gradient-to-r from-[#0057FF] to-[#00D1B2] text-white"
           onClick={() => navigate("/app/create")}
@@ -120,41 +92,35 @@ export function Dashboard() {
         </div>
       )}
 
-      {/* Stats Cards */}
-      <div className="grid md:grid-cols-4 gap-4">
-        <div className="bg-white rounded-xl border border-border p-6">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-sm text-muted-foreground">Total Ads</span>
-            <TrendingUp className="h-4 w-4 text-[#00D1B2]" />
-          </div>
-          <div className="text-2xl">48</div>
-          <p className="text-xs text-[#00D1B2] mt-1">+12% this month</p>
+      {/* Stats Cards (API driven) */}
+       <div className="grid md:grid-cols-4 gap-4">
+        <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 hover:shadow-md transition-shadow duration-200">
+          <span className="text-sm text-muted-foreground">Total Ads</span>
+          <div className="text-2xl font-semibold">{ads.length}</div>
         </div>
 
-        <div className="bg-white rounded-xl border border-border p-6">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-sm text-muted-foreground">Credits Used</span>
+        {/* <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 hover:shadow-md transition-shadow duration-200">
+          <span className="text-sm text-muted-foreground">Credits Used</span>
+          <div className="text-2xl font-semibold">
+            {ads.reduce((sum, ad) => sum + ad.creditCost, 0)}
           </div>
-          <div className="text-2xl">750</div>
-          <p className="text-xs text-muted-foreground mt-1">250 remaining</p>
+          <p className="text-xs text-muted-foreground mt-1">
+            {profile?.credits} remaining
+          </p>
+        </div> */}
+
+        <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 hover:shadow-md transition-shadow duration-200">
+          <span className="text-sm text-muted-foreground">Completed Ads</span>
+          <div className="text-2xl font-semibold">
+            {ads.filter((ad) => ad.status === "completed").length}
+          </div>
         </div>
 
-        <div className="bg-white rounded-xl border border-border p-6">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-sm text-muted-foreground">
-              Avg. Generation
-            </span>
+        <div className="bg-white rounded-2xl border border-gray-200 shadow-sm p-6 hover:shadow-md transition-shadow duration-200">
+          <span className="text-sm text-muted-foreground">Failed Ads</span>
+          <div className="text-2xl font-semibold">
+            {ads.filter((ad) => ad.status === "failed").length}
           </div>
-          <div className="text-2xl">28s</div>
-          <p className="text-xs text-muted-foreground mt-1">Per video</p>
-        </div>
-
-        <div className="bg-white rounded-xl border border-border p-6">
-          <div className="flex items-center justify-between mb-2">
-            <span className="text-sm text-muted-foreground">Success Rate</span>
-          </div>
-          <div className="text-2xl">98%</div>
-          <p className="text-xs text-[#00D1B2] mt-1">Excellent</p>
         </div>
       </div>
 
@@ -162,7 +128,7 @@ export function Dashboard() {
       <div className="flex items-center gap-4">
         <div className="flex-1 relative">
           <Search className="absolute left-3 top-1/2 -translate-y-1/2 h-4 w-4 text-muted-foreground" />
-          <Input placeholder="Search projects..." className="pl-10 bg-white" />
+          <Input placeholder="Search ads..." className="pl-10 bg-white" />
         </div>
         <Button variant="outline" className="gap-2">
           <Filter className="h-4 w-4" />
@@ -170,13 +136,16 @@ export function Dashboard() {
         </Button>
       </div>
 
-      {/* Projects Grid */}
+      {/* Ads Grid */}
       <div className="grid md:grid-cols-3 gap-6">
-        {projects.map((project) => (
+        {ads.map((ad) => (
           <ProjectCard
-            key={project.id}
-            {...project}
-            onClick={() => navigate(`/app/project/${project.id}`)}
+            key={ad.jobId}
+            title={ad.prompt}
+            thumbnail={ad.videoUrl ?? ""}
+            status={mapAdStatusToUI(ad.status)}
+            date={new Date(ad.createdAt).toLocaleDateString()}
+            onClick={() => navigate(`/app/project/${ad.jobId}`)}
           />
         ))}
       </div>

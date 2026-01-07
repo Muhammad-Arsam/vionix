@@ -24,7 +24,7 @@ export function Login() {
       if (res.data?.token) {
         localStorage.setItem("auth_token", res.data.token);
       }
-      navigate("/onboarding");
+      navigate("/app/dashboard");
     } catch (err: any) {
       const msg = err?.response?.data?.message ?? err?.message ?? "Login failed";
       setApiError(String(msg));

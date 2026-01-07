@@ -28,7 +28,7 @@ export function Signup() {
       if (res.data?.token) {
         localStorage.setItem("auth_token", res.data.token);
       }
-      navigate("/login");
+      navigate("/onboarding");
     } catch (err: any) {
       const msg =
         err?.response?.data?.message ??

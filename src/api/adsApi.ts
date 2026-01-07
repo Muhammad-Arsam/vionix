@@ -1,5 +1,5 @@
 import apiClient from "./apiClient";
-import type { CreateAdResponse, AdStatusResponse } from "./types";
+import type { CreateAdResponse, AdStatusResponse, GetAdsResponse } from "./types";
 
 export const adsApi = {
   createAd: (prompt: string, image: File) => {
@@ -20,4 +20,6 @@ export const adsApi = {
 
   getAdStatus: (jobId: string) =>
     apiClient.get<AdStatusResponse>(`/ads/${jobId}`),
+
+  getAds: () => apiClient.get<GetAdsResponse>("/ads"),
 };

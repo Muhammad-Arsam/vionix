@@ -47,6 +47,23 @@ export interface AdStatusResponse {
   status: "queued" | "processing" | "completed" | "failed";
   videoUrl: string | null;
   error: string | null;
+  creditCost: number;
   createdAt: string;
   updatedAt: string;
+}
+
+export interface AdItem {
+  jobId: string;
+  prompt: string;
+  status: "queued" | "processing" | "completed" | "failed";
+  videoUrl: string | null;
+  error: string | null;
+  creditCost: number;
+  createdAt: string;
+  updatedAt: string;
+}
+
+export interface GetAdsResponse {
+  ads: AdItem[];
+  total: number;
 }

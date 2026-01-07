@@ -104,13 +104,13 @@ export function OnboardingWelcome() {
 
         {/* Actions */}
         <div className="flex items-center justify-between">
-          <Button variant="ghost" onClick={() => navigate("/login")}>
+          <Button variant="ghost" onClick={() => navigate("/signup")}>
             Back
           </Button>
           <Button 
             className="bg-gradient-to-r from-[#0057FF] to-[#00D1B2] text-white px-8"
             disabled={!selected}
-            onClick={() => navigate("/app/dashboard")}
+            onClick={() => navigate("/login")}
           >
             Continue
             <ArrowRight className="h-4 w-4 ml-2" />

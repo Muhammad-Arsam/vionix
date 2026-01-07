@@ -48,7 +48,7 @@ export default function App() {
                   <Routes>
                     <Route path="dashboard" element={<Dashboard />} />
                     <Route path="projects" element={<Dashboard />} />
-                    <Route path="project/:id" element={<ProjectView />} />
+                    <Route path="project/:jobId" element={<ProjectView />} />
                     <Route path="create" element={<UploadCreate />} />
                     <Route path="preview" element={<ResultPreview />} />
                     <Route path="billing" element={<BillingPricing />} />
